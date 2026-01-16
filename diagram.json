@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "author": "Anonymous maker",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-mega", "id": "mega", "top": 39, "left": -70.8, "attrs": {} },
+    { "type": "wokwi-hc-sr04", "id": "ultrasonic1", "top": -248.1, "left": 120.7, "attrs": {} },
+    { "type": "wokwi-hc-sr04", "id": "ultrasonic2", "top": -228.9, "left": -109.7, "attrs": {} },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": -147.4,
+      "left": -182.4,
+      "attrs": { "color": "green", "xray": "1" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn2",
+      "top": -80.2,
+      "left": -182.4,
+      "attrs": { "color": "green", "xray": "1" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn3",
+      "top": -13,
+      "left": -182.4,
+      "attrs": { "color": "green", "xray": "1" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -80,
+      "left": 150,
+      "attrs": { "color": "limegreen", "label": "GREEN (Pin 8)" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": -80,
+      "left": 220,
+      "attrs": { "color": "red", "label": "RED (Pin 9)" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledPump",
+      "top": 60,
+      "left": 250,
+      "attrs": { "color": "blue", "label": "PUMP (Pin 24)" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledValve",
+      "top": 100,
+      "left": 250,
+      "attrs": { "color": "yellow", "label": "VALVE (Pin 25)" }
+    }
+  ],
+  "connections": [
+    [ "mega:10", "ultrasonic1:TRIG", "green", [ "v0" ] ],
+    [ "mega:11", "ultrasonic1:ECHO", "green", [ "v0" ] ],
+    [ "mega:12", "ultrasonic2:TRIG", "green", [ "v0" ] ],
+    [ "mega:13", "ultrasonic2:ECHO", "green", [ "v0" ] ],
+    [ "btn1:1.r", "mega:GND.1", "green", [ "v0" ] ],
+    [ "btn2:1.r", "mega:GND.1", "green", [ "v0" ] ],
+    [ "btn3:1.r", "mega:GND.1", "green", [ "v0" ] ],
+    [ "btn1:1.l", "mega:A0", "green", [ "h0" ] ],
+    [ "btn2:1.l", "mega:A1", "green", [ "h0" ] ],
+    [ "btn3:1.l", "mega:A2", "green", [ "h0" ] ],
+    
+    [ "mega:5V", "led1:A", "red", [ "v0" ] ],   
+    [ "led1:C", "mega:8", "green", [ "v0" ] ],   
+    
+    [ "mega:5V", "led2:A", "red", [ "v0" ] ],    
+    [ "led2:C", "mega:9", "green", [ "v0" ] ],   
+
+    [ "mega:24", "ledPump:A", "blue", [ "h0" ] ],
+    [ "ledPump:C", "mega:GND.2", "black", [ "h0" ] ],
+
+    [ "mega:25", "ledValve:A", "yellow", [ "h0" ] ],
+    [ "ledValve:C", "mega:GND.2", "black", [ "h0" ] ]
+  ],
+  "dependencies": {}
+}
